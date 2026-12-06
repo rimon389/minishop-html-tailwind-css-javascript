@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniShop | Premium Shopping</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Inter, sans-serif
+        }
+
+        .product-card {
+            transition: .25s
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px)
+        }
+
+        .modal-bg {
+            background: rgba(0, 0, 0, .55)
+        }
+
+        .dark body {
+            background: #111827;
+            color: #f3f4f6
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b">
+        <nav class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+            <a href="#" class="text-2xl font-extrabold text-indigo-600">Mini<span class="text-slate-900">Shop</span></a>
+            <div class="hidden md:flex gap-7 text-sm font-semibold"><a href="#home">Home</a><a
+                    href="#products">Shop</a><a href="#offers">Offers</a><a href="#footer">Contact</a></div>
+            <div class="flex gap-2 items-center"><button id="themeBtn"
+                    class="rounded-full border px-3 py-2">🌙</button><button id="cartBtn"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-full font-semibold">Cart (<span
+                        id="cartCount">0</span>)</button></div>
+        </nav>
+    </header>
+    <section id="home" class="max-w-7xl mx-auto px-5 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div><span class="inline-block bg-indigo-100 text-indigo-700 rounded-full px-4 py-2 text-xs font-bold">NEW
+                SEASON COLLECTION</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mt-5">Find your next<br><span
+                    class="text-indigo-600">favorite thing.</span></h1>
+            <p class="text-slate-500 mt-5 max-w-lg">Discover thoughtful picks, everyday essentials and premium products
+                made for your lifestyle.</p><a href="#products"
+                class="inline-block mt-7 bg-indigo-600 text-white px-7 py-3 rounded-xl font-bold">Explore Products →</a>
+        </div>
+        <div class="rounded-3xl overflow-hidden relative min-h-[320px]">
+            <img class="absolute inset-0 w-full h-full object-cover" src="image/images.jpeg" alt="">
+               
+            <div class="absolute inset-0 bg-indigo-950/25"></div>
+            <div class="relative p-8 text-white flex flex-col justify-end min-h-[320px]">
+                <h2 class="text-2xl font-bold mt-5">Your style. Your choice.</h2>
+                <p class="mt-2">Up to 30% off selected items</p>
+            </div>
+        </div>
+    </section>
+    <section id="offers" class="max-w-7xl mx-auto px-5 mb-12">
+        <div class="rounded-2xl bg-slate-900 text-white p-7 md:p-10 flex flex-col md:flex-row justify-between gap-5">
+            <div>
+                <p class="text-indigo-300 font-bold text-sm">LIMITED TIME OFFER</p>
+                <h2 class="text-3xl font-extrabold mt-2">Get 10% off your first order</h2>
+                <p class="text-slate-300 mt-2">Use coupon <b>MINI10</b> at checkout.</p>
+            </div><a href="#products" class="self-start bg-white text-slate-900 px-6 py-3 rounded-xl font-bold">Shop
+                now</a>
+        </div>
+    </section>
+    <section id="products" class="max-w-7xl mx-auto px-5 py-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div>
+                <p class="text-indigo-600 font-bold text-sm">OUR COLLECTION</p>
+                <h2 class="text-3xl font-extrabold mt-2">Popular products</h2>
+            </div>
+            <div class="flex flex-wrap gap-3"><input id="search" placeholder="Search products..."
+                    class="border rounded-xl px-4 py-3 outline-indigo-500"><select id="category"
+                    class="border rounded-xl px-4 py-3">
+                    <option value="all">All categories</option>
+                    <option>Tech</option>
+                    <option>Fashion</option>
+                    <option>Home</option>
+                    <option>Accessories</option>
+                </select><select id="sort" class="border rounded-xl px-4 py-3">
+                    <option value="default">Sort by</option>
+                    <option value="low">Price: low to high</option>
+                    <option value="high">Price: high to low</option>
+                    <option value="rating">Top rated</option>
+                </select></div>
+        </div>
+        <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-9"></div>
+    </section>
+    <section class="max-w-7xl mx-auto px-5 py-14">
+        <div class="grid md:grid-cols-3 gap-5">
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+                <div class="text-3xl">🚚</div>
+                <h3 class="font-bold mt-3">Fast delivery</h3>
+                <p class="text-slate-500 text-sm mt-1">Quick and reliable shipping.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+                <div class="text-3xl">🔒</div>
+                <h3 class="font-bold mt-3">Secure checkout</h3>
+                <p class="text-slate-500 text-sm mt-1">A smooth, safe shopping experience.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm">
+                <div class="text-3xl">💬</div>
+                <h3 class="font-bold mt-3">Friendly support</h3>
+                <p class="text-slate-500 text-sm mt-1">We're here when you need us.</p>
+            </div>
+        </div>
+    </section>
+    <footer id="footer" class="bg-slate-900 text-white mt-10">
+        <div class="max-w-7xl mx-auto px-5 py-10 flex flex-col md:flex-row justify-between gap-6">
+            <div>
+                <h2 class="text-2xl font-extrabold">MiniShop</h2>
+                <p class="text-slate-400 mt-2">A little shop for life's big and small needs.</p>
+            </div>
+            <form id="newsletter" class="flex gap-2"><input type="email" required placeholder="Your email address"
+                    class="rounded-xl px-4 py-3 text-slate-900"><button
+                    class="bg-indigo-600 rounded-xl px-5 font-bold">Subscribe</button></form>
+        </div>
+        <div class="border-t border-slate-700 text-center py-4 text-slate-400 text-sm">© 2026 MiniShop. Frontend demo
+            website.</div>
+    </footer>
+    <div id="cartPanel" class="hidden fixed inset-0 z-40 modal-bg">
+        <div class="bg-white text-slate-900 ml-auto h-full w-full max-w-md p-6 overflow-y-auto">
+            <div class="flex justify-between">
+                <h2 class="text-2xl font-bold">Your Cart</h2><button id="closeCart" class="text-2xl">×</button>
+            </div>
+            <div id="cartItems" class="mt-6"></div>
+            <div class="border-t mt-5 pt-5">
+                <div class="flex justify-between font-bold text-lg"><span>Total</span><span id="cartTotal">৳0</span>
+                </div>
+                <div class="flex gap-2 mt-4"><input id="coupon" placeholder="Coupon code"
+                        class="border rounded-lg p-3 w-full"><button id="applyCoupon"
+                        class="bg-slate-900 text-white px-4 rounded-lg">Apply</button></div>
+                <p id="couponMsg" class="text-sm mt-2"></p><button id="checkout"
+                    class="w-full bg-indigo-600 text-white rounded-xl p-3 mt-4 font-bold">Checkout</button>
+            </div>
+        </div>
+    </div>
+    <div id="toast"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white rounded-xl px-5 py-3 hidden z-50"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
